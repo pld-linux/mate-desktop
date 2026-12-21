@@ -5,15 +5,16 @@
 Summary:	Shared code for mate-panel, mate-session, mate-file-manager, etc.
 Summary(pl.UTF-8):	Kod współdzielony przez pakiety mate-panel, mate-session, mate-file-manager itd.
 Name:		mate-desktop
-Version:	1.28.2
+Version:	1.28.3
 Release:	1
 License:	LGPL v2+ with MIT parts (library), GPL v2+ (mate-about)
 Group:		X11/Applications
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
-# Source0-md5:	3427bf8e49e4b5a91a41eba37aae3638
+#Source0Download: https://github.com/mate-desktop/mate-desktop/releases
+Source0:	https://github.com/mate-desktop/mate-desktop/releases/download/v%{version}/%{name}-%{version}.tar.xz
+# Source0-md5:	b0784154441d58ddc00f79ca47a0feda
 URL:		https://wiki.mate-desktop.org/mate-desktop/components/mate-desktop/
 BuildRequires:	autoconf >= 2.50
-BuildRequires:	automake >= 1:1.9
+BuildRequires:	automake >= 1:1.11
 BuildRequires:	dconf-devel >= 0.13.4
 BuildRequires:	desktop-file-utils
 BuildRequires:	docbook-dtd412-xml
@@ -39,7 +40,7 @@ BuildRequires:	yelp-tools
 Requires(post,postun):	desktop-file-utils
 Requires(post,postun):	gtk-update-icon-cache
 Requires(post,postun):	hicolor-icon-theme
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 # for identifying monitors from pnp.ids (libmate-desktop/display-name.c)
 Requires:	hwdata >= 0.243-6
 Requires:	xdg-user-dirs-gtk >= 0.10-2
@@ -61,12 +62,12 @@ Summary:	Shared libmate-desktop library
 Summary(pl.UTF-8):	Biblioteka współdzielona libmate-desktop
 License:	LGPL v2+
 Group:		Libraries
-Requires:	dconf >= 0.13.4
-Requires:	gdk-pixbuf2 >= 2.36.5
-Requires:	glib2 >= 1:2.68.0
-Requires:	gtk+3 >= 3.22
-Requires:	startup-notification >= 0.5
-Requires:	xorg-lib-libXrandr >= 1.3
+Requires:	dconf%{?_isa} >= 0.13.4
+Requires:	gdk-pixbuf2%{?_isa} >= 2.36.5
+Requires:	glib2%{?_isa} >= 1:2.68.0
+Requires:	gtk+3%{?_isa} >= 3.22
+Requires:	startup-notification%{?_isa} >= 0.5
+Requires:	xorg-lib-libXrandr%{?_isa} >= 1.3
 
 %description libs
 Shared libmate-desktop library.
@@ -79,12 +80,12 @@ Summary:	Header files for libmate-desktop
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libmate-desktop
 License:	LGPL v2+
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	dconf-devel >= 0.13.4
-Requires:	gdk-pixbuf2-devel >= 2.36.5
-Requires:	glib2-devel >= 1:2.68.0
-Requires:	gtk+3-devel >= 3.22
-Requires:	startup-notification-devel >= 0.5
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	dconf-devel%{?_isa} >= 0.13.4
+Requires:	gdk-pixbuf2-devel%{?_isa} >= 2.36.5
+Requires:	glib2-devel%{?_isa} >= 1:2.68.0
+Requires:	gtk+3-devel%{?_isa} >= 3.22
+Requires:	startup-notification-devel%{?_isa} >= 0.5
 
 %description devel
 Header files for the MATE-internal private library libmate-desktop.
@@ -178,13 +179,13 @@ rm -rf $RPM_BUILD_ROOT
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmate-desktop-2.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmate-desktop-2.so.17
+%{_libdir}/libmate-desktop-2.so.*.*.*
+%ghost %{_libdir}/libmate-desktop-2.so.17
 %{_libdir}/girepository-1.0/MateDesktop-2.0.typelib
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmate-desktop-2.so
+%{_libdir}/libmate-desktop-2.so
 %{_includedir}/mate-desktop-2.0
 %{_datadir}/gir-1.0/MateDesktop-2.0.gir
 %{_pkgconfigdir}/mate-desktop-2.0.pc
