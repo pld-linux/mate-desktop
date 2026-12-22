@@ -6,12 +6,13 @@ Summary:	Shared code for mate-panel, mate-session, mate-file-manager, etc.
 Summary(pl.UTF-8):	Kod współdzielony przez pakiety mate-panel, mate-session, mate-file-manager itd.
 Name:		mate-desktop
 Version:	1.28.3
-Release:	1
+Release:	2
 License:	LGPL v2+ with MIT parts (library), GPL v2+ (mate-about)
 Group:		X11/Applications
 #Source0Download: https://github.com/mate-desktop/mate-desktop/releases
 Source0:	https://github.com/mate-desktop/mate-desktop/releases/download/v%{version}/%{name}-%{version}.tar.xz
 # Source0-md5:	b0784154441d58ddc00f79ca47a0feda
+Patch0:		%{name}-types.patch
 URL:		https://wiki.mate-desktop.org/mate-desktop/components/mate-desktop/
 BuildRequires:	autoconf >= 2.50
 BuildRequires:	automake >= 1:1.11
@@ -109,6 +110,7 @@ Dokumentacja API mate-desktop.
 
 %prep
 %setup -q
+%patch -P0 -p1
 
 %build
 %{__gtkdocize}

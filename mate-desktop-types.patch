@@ -1,0 +1,23 @@
+sn_launcher_context_get_last_active_time takes long* args
+--- mate-desktop-1.28.3/libmate-desktop/mate-desktop-item.c.orig	2026-12-14 11:37:58.000000000 +0100
++++ mate-desktop-1.28.3/libmate-desktop/mate-desktop-item.c	2026-12-22 06:14:08.906196399 +0100
+@@ -1583,17 +1583,15 @@ startup_timeout (void *data)
+ 		SnLauncherContext *sn_context = tmp->data;
+ 		GSList *next = tmp->next;
+ 		double elapsed;
++		long tv_sec, tv_usec;
+ 
+ #if GLIB_CHECK_VERSION(2,61,2)
+-		time_t tv_sec;
+-		suseconds_t tv_usec;
+ 		gint64 tv;
+ 
+ 		sn_launcher_context_get_last_active_time (sn_context, &tv_sec, &tv_usec);
+-		tv = (tv_sec * G_USEC_PER_SEC) + tv_usec;
++		tv = (((gint64)tv_sec) * G_USEC_PER_SEC) + tv_usec;
+ 		elapsed = (double) (now - tv) / 1000.0;
+ #else
+-		long tv_sec, tv_usec;
+ 
+ 		sn_launcher_context_get_last_active_time (sn_context,
+ 							  &tv_sec, &tv_usec);
